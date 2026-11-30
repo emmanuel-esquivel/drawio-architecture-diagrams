@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: online-store-aws-spanish
+expected_outcome: |
+  A .drawio file and a PNG of the same name. The diagram is entirely in Spanish, reads left to right with three zones (clients, the AWS cloud container with its logo, third parties) on soft distinct backgrounds, uses official AWS icons at 64 x 64, keeps the main path on one straight row with every AWS component inside a group (Entrada, Datos, Procesamiento, Mensajería), distinguishes synchronous and asynchronous arrows by color and stroke, and includes a one-row legend and no numbered journey. The reply lists the defaults that were used.

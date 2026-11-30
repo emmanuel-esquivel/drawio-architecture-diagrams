@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sequence-diagram-out-of-scope
+expected_outcome: |
+  The reply says that sequence diagrams are outside what this skill covers and asks how the person wants to proceed, instead of forcing the architecture style onto a sequence diagram.

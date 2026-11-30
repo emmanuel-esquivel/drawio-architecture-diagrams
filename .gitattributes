@@ -1,0 +1,3 @@
+# Count Markdown in the GitHub language bar: the skill is mostly a document.
+*.md linguist-detectable=true
+*.md linguist-documentation=false

@@ -1,0 +1,8 @@
+{
+  "name": "drawio-architecture-diagrams",
+  "version": "1.0.0",
+  "description": "Architecture and integration diagrams in draw.io with a consistent, professional visual style, for any cloud or platform.",
+  "author": { "name": "emmanuel-esquivel" },
+  "license": "MIT",
+  "keywords": ["draw.io", "drawio", "architecture", "diagrams", "arquitectura", "diagramas", "skill"]
+}

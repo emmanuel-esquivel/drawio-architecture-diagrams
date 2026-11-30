@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: erp-crm-azure-executive-english
+expected_outcome: |
+  A .drawio file and a PNG, entirely in English, at executive level: few components, no configuration detail, zones for the on-premises ERP, Azure and Salesforce, official Azure icons, and every arrow that crosses a boundary labeled with its protocol or action. No legend if only one arrow type is used.

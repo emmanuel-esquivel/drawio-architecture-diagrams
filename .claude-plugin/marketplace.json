@@ -1,0 +1,11 @@
+{
+  "name": "drawio-architecture-diagrams",
+  "owner": { "name": "emmanuel-esquivel" },
+  "plugins": [
+    {
+      "name": "drawio-architecture-diagrams",
+      "source": "./",
+      "description": "Architecture and integration diagrams in draw.io with a consistent, professional visual style."
+    }
+  ]
+}
