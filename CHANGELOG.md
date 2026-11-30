@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.6 — 2026-11-30
+
+Removes the empty space that remained, tested with four requests drawn from scratch.
+
+- Side zones wrap their content: they start just above their first element and end just below the last, instead of sharing the platform's top.
+- A group is only as wide as its own content and is never widened to line up with another.
+- Zones end right below their last element, with exact figures for icon labels.
+- A group title can be centered when arrows cross both corners of the group.
+- Alert notifications use the red arrow type.
+- The three example diagrams were redrawn with these rules.
+
 ## 1.0.5 — 2026-11-30
 
 Tighter layouts, tested with four requests drawn from scratch.
