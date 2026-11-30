@@ -4,13 +4,15 @@
 Usage:
     python export_drawio.py --check                 # only report whether draw.io desktop was found
     python export_drawio.py diagram.drawio          # writes diagram.png at double resolution
-    python export_drawio.py diagram.drawio --svg    # also writes diagram.svg
+    python export_drawio.py diagram.drawio --svg    # also writes diagram.svg (self-contained, light theme)
+    python export_drawio.py diagram.drawio --review # also writes diagram_review/: an overview and full-size tiles
     python export_drawio.py diagram.drawio -o out.png --scale 3
 
 Uses only the standard library. Exit code 0 on success, 1 if draw.io desktop
-is missing or the export failed.
+is missing, the export failed, or the PNG came out cut.
 """
 import argparse
+import math
 import os
 import shutil
 import struct
@@ -48,24 +50,15 @@ def find_drawio():
     return None
 
 
-def png_is_cut(path):
-    """True when drawing reaches the right or bottom edge of the PNG.
-
-    A complete export ends in a blank margin. draw.io desktop cuts images that
-    are larger than the screen it runs on, without reporting an error.
-    """
-    w, h, right_dirty, bottom_dirty = _edges(path)
-    return right_dirty > 0 or bottom_dirty > 0
-
-
-def _edges(path):
+def read_png(path):
+    """Decode an 8-bit PNG. Returns (width, height, bytes per pixel, list of rows)."""
     b = open(path, "rb").read()
-    pos, idat, w = 8, b"", 0
+    pos, idat, w, h, ctype = 8, b"", 0, 0, 2
     while pos < len(b):
         n, typ = struct.unpack(">I4s", b[pos:pos + 8])
         data = b[pos + 8:pos + 8 + n]
         if typ == b"IHDR":
-            w, h, depth, ctype = struct.unpack(">IIBB", data[:10])
+            w, h, _depth, ctype = struct.unpack(">IIBB", data[:10])
         elif typ == b"IDAT":
             idat += data
         pos += 12 + n
@@ -73,60 +66,126 @@ def _edges(path):
     raw = zlib.decompress(idat)
     stride = w * bpp
     prev = bytearray(stride)
-    right_dirty = bottom_dirty = 0
-
-    def inked(px):
-        # Transparent pixels count as blank.
-        if bpp in (2, 4) and px[-1] == 0:
-            return False
-        return min(px[:3 if bpp >= 3 else 1]) < 240
-
+    rows = []
     for y in range(h):
         f = raw[y * (stride + 1)]
         line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
         if f == 1:
-            for i in range(bpp, stride): line[i] = (line[i] + line[i - bpp]) & 255
+            for i in range(bpp, stride):
+                line[i] = (line[i] + line[i - bpp]) & 255
         elif f == 2:
-            for i in range(stride): line[i] = (line[i] + prev[i]) & 255
+            for i in range(stride):
+                line[i] = (line[i] + prev[i]) & 255
         elif f == 3:
-            for i in range(stride): line[i] = (line[i] + ((line[i - bpp] if i >= bpp else 0) + prev[i]) // 2) & 255
+            for i in range(stride):
+                line[i] = (line[i] + ((line[i - bpp] if i >= bpp else 0) + prev[i]) // 2) & 255
         elif f == 4:
             for i in range(stride):
-                a = line[i - bpp] if i >= bpp else 0; bb = prev[i]; c = prev[i - bpp] if i >= bpp else 0
-                p = a + bb - c; pa, pb, pc = abs(p - a), abs(p - bb), abs(p - c)
-                line[i] = (line[i] + (a if pa <= pb and pa <= pc else bb if pb <= pc else c)) & 255
-        px = line[(w - 3) * bpp:(w - 3) * bpp + bpp]
-        if inked(px): right_dirty += 1
-        if y == h - 3:
-            bottom_dirty = sum(1 for x in range(0, w, 7) if inked(line[x * bpp:x * bpp + bpp]))
+                a = line[i - bpp] if i >= bpp else 0
+                up = prev[i]
+                c = prev[i - bpp] if i >= bpp else 0
+                p = a + up - c
+                pa, pb, pc = abs(p - a), abs(p - up), abs(p - c)
+                line[i] = (line[i] + (a if pa <= pb and pa <= pc else up if pb <= pc else c)) & 255
+        rows.append(line)
         prev = line
-    return w, h, right_dirty, bottom_dirty
+    return w, h, bpp, rows
 
 
-def run_export(exe, src, dst, fmt, scale, border):
+def write_png(path, w, h, bpp, rows):
+    ctype = {3: 2, 4: 6, 1: 0, 2: 4}[bpp]
+
+    def chunk(typ, data):
+        return struct.pack(">I", len(data)) + typ + data + struct.pack(">I", zlib.crc32(typ + data) & 0xFFFFFFFF)
+
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, ctype, 0, 0, 0))
+                           + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+
+
+def png_is_cut(png):
+    """True when drawing reaches the right or bottom edge of the PNG.
+
+    A complete export ends in a blank margin. draw.io desktop cuts images that
+    are larger than the screen it runs on, without reporting an error: the file
+    has the right size but its content is enlarged and partly missing.
+    """
+    w, h, bpp, rows = png
+
+    def inked(px):
+        if bpp in (2, 4) and px[-1] == 0:  # transparent counts as blank
+            return False
+        return min(px[:3 if bpp >= 3 else 1]) < 240
+
+    x = (w - 3) * bpp
+    if any(inked(r[x:x + bpp]) for r in rows):
+        return True
+    last = rows[h - 3]
+    return any(inked(last[i * bpp:i * bpp + bpp]) for i in range(0, w, 7))
+
+
+def run_drawio(exe, args, dst):
     # A low device scale factor lets draw.io render images larger than the screen.
-    cmd = [exe, "--force-device-scale-factor=0.25", "-x", "-f", fmt, "-b", str(border), "-o", str(dst), str(src)]
-    if fmt == "png":
-        cmd[5:5] = ["-s", str(scale)]
-    headless = sys.platform.startswith("linux") and not os.environ.get("DISPLAY")
-    if headless:
-        cmd.insert(2, "--no-sandbox")
+    cmd = [exe, "--force-device-scale-factor=0.25"] + args
+    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+        cmd.insert(1, "--no-sandbox")
         if shutil.which("xvfb-run"):
             cmd = ["xvfb-run", "-a"] + cmd
     # draw.io prints harmless cache warnings on stderr; the file on disk is the real signal.
-    before = dst.stat().st_mtime if dst.exists() else None
+    before = dst.stat().st_mtime_ns if dst.exists() else None
     proc = subprocess.run(cmd, capture_output=True, text=True)
-    ok = dst.exists() and dst.stat().st_size > 0 and (before is None or dst.stat().st_mtime > before)
+    ok = dst.exists() and dst.stat().st_size > 0 and (before is None or dst.stat().st_mtime_ns > before)
+    return ok, proc.stdout + proc.stderr
+
+
+def export_png(exe, src, dst, scale, border):
+    return run_drawio(exe, ["-x", "-f", "png", "-s", str(scale), "-b", str(border), "-o", str(dst), str(src)], dst)
+
+
+def export_svg(exe, src, dst, border):
+    """Self-contained SVG: icons embedded and a fixed light theme.
+
+    Without these options the SVG points to draw.io's own icon files, which
+    show as broken images anywhere else, and it turns dark in a dark viewer.
+    """
+    base = ["-x", "-f", "svg", "--embed-svg-images", "-b", str(border), "-o", str(dst), str(src)]
+    out = ""
+    for theme in (["--theme", "light"], ["--svg-theme", "light"]):  # newer and older draw.io versions
+        ok, out = run_drawio(exe, base[:4] + theme + base[4:], dst)
+        if ok:
+            return True, out
+    return False, out
+
+
+def write_review(exe, src, png_path, png, scale, border):
+    """Write an overview that fits a screen and full-size tiles, for checking small text."""
+    w, h, bpp, rows = png
+    folder = png_path.with_name(png_path.stem + "_review")
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.png"):
+        old.unlink()
+    overview = folder / "overview.png"
+    ov_scale = round(min(1.0, 1600 / (w / scale)), 3)
+    ok, out = export_png(exe, src, overview, ov_scale, border)
     if not ok:
-        sys.stderr.write(proc.stdout + proc.stderr)
-    return ok
+        sys.stderr.write(out)
+    cols, rws = math.ceil(w / 1600), math.ceil(h / 1100)
+    tw, th = math.ceil(w / cols), math.ceil(h / rws)
+    for r in range(rws):
+        for c in range(cols):
+            x0, y0 = c * tw, r * th
+            x1, y1 = min(w, x0 + tw), min(h, y0 + th)
+            write_png(folder / f"tile_r{r + 1}_c{c + 1}.png", x1 - x0, y1 - y0, bpp,
+                      [row[x0 * bpp:x1 * bpp] for row in rows[y0:y1]])
+    return folder, cols * rws
 
 
 def main():
     p = argparse.ArgumentParser(description="Export a .drawio file with draw.io desktop.")
     p.add_argument("input", nargs="?", help="path of the .drawio file")
     p.add_argument("-o", "--output", help="PNG output path (default: next to the input)")
-    p.add_argument("--svg", action="store_true", help="also export an SVG next to the PNG")
+    p.add_argument("--svg", action="store_true", help="also export a self-contained SVG next to the PNG")
+    p.add_argument("--review", action="store_true", help="also write <name>_review/ with an overview and full-size tiles")
     p.add_argument("--scale", type=float, default=2, help="PNG scale (default 2)")
     p.add_argument("--border", type=int, default=10, help="margin in pixels (default 10)")
     p.add_argument("--check", action="store_true", help="only report whether draw.io desktop is installed")
@@ -151,20 +210,28 @@ def main():
     except ET.ParseError as err:
         sys.stderr.write(f"The file is not well-formed XML ({err}). draw.io would export it with pieces missing; fix it first.\n")
         return 1
-    png = Path(args.output).resolve() if args.output else src.with_suffix(".png")
-    if not run_export(exe, src, png, "png", args.scale, args.border):
-        sys.stderr.write("PNG export failed.\n")
+
+    png_path = Path(args.output).resolve() if args.output else src.with_suffix(".png")
+    ok, out = export_png(exe, src, png_path, args.scale, args.border)
+    if not ok:
+        sys.stderr.write(out + "PNG export failed.\n")
         return 1
+    png = read_png(png_path)
     if args.border >= 3 and png_is_cut(png):
-        sys.stderr.write("The PNG is cut at the right or bottom edge: draw.io could not render the whole diagram at this scale. Export again with a lower --scale.\n")
+        sys.stderr.write("The PNG is cut at the right or bottom edge: draw.io could not render the whole diagram "
+                         "at this scale. Do not deliver it. Export again with a lower --scale.\n")
         return 1
-    print(f"PNG: {png}")
+    print(f"PNG: {png_path} ({png[0]} x {png[1]}, complete)")
     if args.svg:
-        svg = png.with_suffix(".svg")
-        if not run_export(exe, src, svg, "svg", args.scale, args.border):
-            sys.stderr.write("SVG export failed.\n")
+        svg = png_path.with_suffix(".svg")
+        ok, out = export_svg(exe, src, svg, args.border)
+        if not ok:
+            sys.stderr.write(out + "SVG export failed.\n")
             return 1
         print(f"SVG: {svg}")
+    if args.review:
+        folder, n = write_review(exe, src, png_path, png, args.scale, args.border)
+        print(f"Review: {folder} (overview.png and {n} tiles at full size)")
     return 0
 
 

@@ -9,6 +9,8 @@ This skill fixes the visual style of architecture and integration diagrams. It a
 
 The technical content (which components exist and how they connect) comes from the person or their documents. The skill decides how it looks, not what is drawn.
 
+When the person gives only a goal ("a cheap but robust web app on Azure") and not the components, propose a reasonable set, draw it, and when you deliver list which components were your assumptions so they can correct them. Do not present your choices as if the person had specified them.
+
 The skill works the same in Claude, Codex, GitHub Copilot in VS Code and OpenCode. `SKILL.md` alone is enough to produce a diagram; the bundled files only save time:
 
 - `references/setup.md`: how to install draw.io desktop, Node.js and the draw.io MCP in each tool. Read it only when the initial check finds something missing.
@@ -58,7 +60,7 @@ If the image could not be generated, say so clearly: the `.drawio` is delivered 
 ### Using the MCP
 
 - **Icons:** look up every service with `search_shapes`. From the style it returns take only what identifies the icon (`shape`, `resIcon` or `image`, and the official `fillColor`); size, font and label position come from the base style in section 4, because the library's own defaults (78 × 78, its own font size) differ from this style. Do not write icon names from memory when the MCP is available, because a wrong name renders as an empty box. If the search does not return an official icon you know exists, try the product's short and long names; as a last resort write the name you expect and confirm in the image that it rendered.
-- **Results that point to a URL:** some results are images hosted at `icons.diagrams.net`. They make the file depend on the network, so treat them like icons from the internet (question 5 in section 2).
+- **Results that point to a URL:** there are two kinds. A result under `https://app.diagrams.net/img/lib/...` is draw.io's built-in library: remove the `https://app.diagrams.net/` prefix and use the rest (`img/lib/...`) as the image path. A result under `icons.diagrams.net` is hosted on the internet and makes the file depend on the network, so treat only those like icons from the internet (question 5 in section 2).
 - **Layout:** the MCP can lay out boxes and arrows automatically, but the result is generic. For the final result always write XML with exact coordinates. Automatic layout is only good as a draft.
 - **Editing an existing diagram:** read the page with `get_page`, change what is needed and write it back with `set_page`.
 - **Heads-up:** `open_drawio_xml`, `open_drawio_mermaid` and `open_drawio_csv` open an app.diagrams.net tab in the person's browser. Tell them before using these tools.
@@ -70,21 +72,24 @@ With the bundled script, which finds the executable on any system:
 
 ```
 python scripts/export_drawio.py input.drawio            # PNG at double resolution next to the input
-python scripts/export_drawio.py input.drawio --svg      # SVG as well
+python scripts/export_drawio.py input.drawio --svg      # SVG as well, self-contained
+python scripts/export_drawio.py input.drawio --review   # plus an overview and full-size tiles for the visual review
 ```
 
 Or directly with draw.io desktop:
 
 ```
 drawio --force-device-scale-factor=0.25 -x -f png -s 2 -b 10 -o output.png input.drawio
-drawio -x -f svg -o output.svg input.drawio
+drawio -x -f svg --embed-svg-images --theme light -o output.svg input.drawio
 ```
 
 On Windows the executable is `"C:\Program Files\draw.io\draw.io.exe"` and on macOS `/Applications/draw.io.app/Contents/MacOS/draw.io`, with the same arguments. `-s 2` gives double resolution and `-b 10` a margin of 10. The export crops to the content, so the image does not need to fill the canvas. On a Linux machine without a display, prefix with `xvfb-run -a` and add `--no-sandbox`.
 
 draw.io exports malformed XML without complaining and simply drops what it could not read. The script checks that the file is well-formed first; if you export by hand, check it yourself.
 
-draw.io desktop also cuts, without warning, any image larger than the screen it runs on: the PNG has the right size but the drawing inside is enlarged and its right and bottom parts are missing. `--force-device-scale-factor=0.25` avoids it, and the script adds it and then verifies that the image ends in a blank margin.
+draw.io desktop also cuts, without warning, any image larger than the screen it runs on: the PNG has the right size but the drawing inside is enlarged and its right and bottom parts are missing. `--force-device-scale-factor=0.25` avoids it, and the script adds it and then verifies that the image ends in a blank margin. If the script reports a cut image, do not deliver it: export at a lower scale.
+
+An SVG exported without `--embed-svg-images` points to draw.io's own icon files and shows broken images anywhere else, and without a fixed theme it turns dark in a dark viewer (`--svg-theme light` on older versions of draw.io). The script handles both.
 
 ### Minimal structure of a .drawio file
 
@@ -122,7 +127,7 @@ Format rules:
 
 ## 2. Questions before drawing
 
-Ask at most five questions, in a single message, each with its default marked. People usually want the diagram more than the interview, so do not ask what they already told you, and when they leave one unanswered use the default and say so. If nobody is available to answer, use all the defaults and list them when you deliver.
+Ask at most five questions, in a single message, each with its default marked. People usually want the diagram more than the interview, so do not ask what they already told you, and when they leave one unanswered use the default and say so. If nobody is available to answer, or the person asked for a draft, a quick version or "just draw it", skip the questions, use all the defaults and list them when you deliver.
 
 1. **Canvas.** Fit to content (default: the diagram takes the size its components need and the image is cropped to it), or a fixed page when it must fill one: 16:9 at 1920 × 1080, 4:3 at 1600 × 1200, letter landscape at 1100 × 850, A4 landscape at 1169 × 827 or A3 landscape at 1654 × 1169.
 2. **Audience.** Executive (few components, no configuration detail) or technical (default: services, protocols and alternate paths).
@@ -195,7 +200,7 @@ A side with nothing in it gets no zone. When one side holds things of different 
 **Arrows.**
 
 - *Direction* follows the data or the request, from who starts to who receives, even when the receiver technically polls.
-- *Type* is decided by one question: does the sender wait for the answer? If yes, it is a main-path arrow (blue), including an HTTPS call made from inside an asynchronous flow. If the message goes into or comes out of a queue, topic, event bus, schedule or file drop, it is asynchronous (orange). Logs, metrics and configuration are gray. Failure paths and dead-letter queues are red.
+- *Type* is decided by one question: does the sender wait for the answer? If yes, it is a main-path arrow (blue), including an HTTPS call made from inside an asynchronous flow. If the message goes into or comes out of a queue, topic, event bus, schedule or file drop, it is asynchronous (orange). Logs, metrics, configuration, secrets lookups and deployment (CI/CD) are gray: they support the system and are not part of the flow. Failure paths and dead-letter queues are red.
 - *Labels:* every arrow that crosses a zone border gets its protocol, plus one word for the action when the same pair of zones has more than one crossing ("HTTPS · charge") or for the schedule when the person gave one ("SFTP · nightly"). Keep these labels to 14 characters or fewer so they fit in the gap between zones. Inside a zone, label only the arrow that goes into a messaging component, with the event's name in one or two words.
 
 **Names.** The component name is the official product name; a component that is not a product (a browser, "payment gateway") gets a plain descriptive name. The role under it says what it does in this system in at most three words, starting with a verb, so labels of neighboring icons never touch. Title: `<system> · <what the view shows>`. Subtitle: one sentence.
@@ -309,6 +314,11 @@ For the dashed stroke add `dashed=1;dashPattern=8 4;` or `dashed=1;dashPattern=2
 - It goes **only when the diagram uses two or more arrow types** or symbols that do not explain themselves. With a single type, leave it out.
 - A single-row box 40 tall and about 220 wide per entry (text on one line, never wrapped), 20 below the zones and ending at the right edge of the last zone, without a title: each sample arrow (60 long) followed by its meaning, one after another on the same line. Always use the same four meanings (translated): "Synchronous call", "Asynchronous message", "Logging and control", "Error path". List only what appears in the diagram.
 
+### Text boxes
+
+- Size a text box to its content: 16 per line of text plus 24, and wide enough that no line wraps unexpectedly. Empty space inside a box looks unfinished.
+- Add an information panel (costs, limits, sizing) only when the person asks for one. Figures that change over time, such as prices and free-tier limits, are marked as estimates with the date, and checked against the provider's current page when you can search.
+
 ### What is left out
 
 - No footer: no author, date or validation status.
@@ -317,7 +327,7 @@ For the dashed stroke add `dashed=1;dashPattern=8 4;` or `dashed=1;dashPattern=2
 
 ## 5. Review before delivering
 
-Generate the image, open it and review it. Do not deliver without looking at it: XML that reads fine routinely renders with overlapping labels or arrows through boxes.
+Generate the image, open it and review it. Image viewers shrink large images, which hides small text and cut edges: run the export with `--review` and look at the overview first, then at each full-size tile. Do not deliver without looking at it: XML that reads fine routinely renders with overlapping labels or arrows through boxes.
 
 - No icon came out as an empty box.
 - No text is cut off or overlapping icons, arrows or other text.
@@ -340,7 +350,7 @@ Fix and regenerate until everything passes.
 2. **`.drawio`**, editable, with the same name as the PNG.
 3. **SVG** only if the person asks for it: ask when delivering.
 
-File name in lowercase with underscores that says what it shows, for example `erp_crm_integration_architecture.png`. Save them where the person keeps their deliverables; if there is no defined place, ask, or use the current folder when nobody is available to answer.
+File name in lowercase with underscores that says what it shows, for example `erp_crm_integration_architecture.png`. Save them where the person keeps their deliverables; if there is no defined place, use the current working folder and say where they are.
 
 After any change to the `.drawio`, regenerate the PNG so they never drift apart.
 

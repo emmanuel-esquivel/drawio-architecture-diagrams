@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+From a real run in a clean environment.
+
+- SVG exports are now self-contained (embedded icons, fixed light theme). Before, icons showed as broken images outside draw.io and the background turned dark in dark viewers.
+- New `--review` option in the export script: writes an overview and full-size tiles, so small text and cut edges can be checked even when the viewer shrinks large images.
+- The export script reports the image size and states that the image is complete.
+- Icon paths: results under `app.diagrams.net/img/lib` are the built-in library and are used as relative paths; only `icons.diagrams.net` counts as external.
+- When the person asks for a draft, the questions are skipped and the defaults are listed on delivery. Files go to the working folder when no place is given.
+- When only a goal is given, proposed components are declared as assumptions.
+- Deployment, secrets lookups and telemetry use the gray arrow type.
+- Text boxes are sized to their content; panels with prices or limits are marked as dated estimates.
+
 ## 1.0.0 — 2026-11-30
 
 First public release.
