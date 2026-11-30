@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-11-30
+
+- The middleware example now follows the rule for the cross-cutting band: its icons start at the left.
+
 ## 1.0.2 — 2026-11-30
 
 From reviewing a diagram drawn with 1.0.1.
