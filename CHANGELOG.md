@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 — 2026-11-30
+
+- The three example diagrams were redrawn from scratch with the current rules, each by an agent that read only the skill.
+
 ## 1.0.3 — 2026-11-30
 
 - The middleware example now follows the rule for the cross-cutting band: its icons start at the left.

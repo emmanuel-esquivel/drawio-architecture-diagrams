@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.3-blue?style=for-the-badge" alt="Version 1.0.3">
+  <img src="https://img.shields.io/badge/version-1.0.4-blue?style=for-the-badge" alt="Version 1.0.4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/output-.drawio_+_PNG-F08705?style=for-the-badge" alt="Output: .drawio and PNG">
   <img src="https://img.shields.io/badge/diagram_language-yours-purple?style=for-the-badge" alt="Diagram language: yours">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <sub>Drawn by an agent with this skill from a five-sentence request in Spanish, exported once, with no manual touch-ups. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Editable file</a>.</sub>
+  <sub>Drawn by an agent with this skill from a five-sentence request in Spanish, with no manual touch-ups. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Editable file</a>.</sub>
 </p>
 
 ---

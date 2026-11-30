@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versión-1.0.3-blue?style=for-the-badge" alt="Versión 1.0.3">
+  <img src="https://img.shields.io/badge/versión-1.0.4-blue?style=for-the-badge" alt="Versión 1.0.4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/salida-.drawio_+_PNG-F08705?style=for-the-badge" alt="Salida: .drawio y PNG">
   <img src="https://img.shields.io/badge/idioma_del_diagrama-el_tuyo-purple?style=for-the-badge" alt="Idioma del diagrama: el tuyo">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <sub>Dibujado por un agente con esta skill a partir de una petición de cinco oraciones en español, exportado una sola vez y sin retoques manuales. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Archivo editable</a>.</sub>
+  <sub>Dibujado por un agente con esta skill a partir de una petición de cinco oraciones en español, sin retoques manuales. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Archivo editable</a>.</sub>
 </p>
 
 ---
