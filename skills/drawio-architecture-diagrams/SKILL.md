@@ -156,13 +156,13 @@ Rules that are fixed:
 
 Two people asking for the same system should get the same diagram. These rules remove the choices that otherwise change from one run to the next.
 
-**Zones.** Along the reading direction, in this order, all with the same top and the same height:
+**Zones.** Along the reading direction, in this order, all with the same top:
 
 1. *Who starts the flow:* people, client apps, source systems.
 2. *The platform being described.*
 3. *What the platform calls outside itself:* third parties and target systems.
 
-A side with nothing in it gets no zone. When one side holds things of different kinds (a system with its own identity and a group of people), stack them as separate zones on that side, 40 apart, together spanning the same height as the platform. How each zone is drawn depends on what it holds:
+A side with nothing in it gets no zone. Each side zone is only as tall as what it holds, measured from the shared top: it ends 40 below the label of its lowest icon or box. The platform zone takes the height its content needs. Zones of different heights are fine; empty space inside a zone is not. When one side holds things of different kinds (a system with its own identity and a group of people), stack them as separate zones on that side, 40 apart, each placed so its content stays in the rows of the components it connects to. Inside a system's zone, start the interface boxes at the row of the first component they connect to, not at the top of the zone. How each zone is drawn depends on what it holds:
 
 - **A cloud platform** is drawn as the provider's own container, with its logo in the corner, because that is how readers recognize whose boundary it is. Its title is the provider's name in bold followed, in regular weight, by the context the person gave: region, account, environment, resource group (`<b>AWS Cloud</b> · region us-east-1`). Without context, the name alone. For AWS use the cloud group shape below; for a provider whose library has no container shape, use the zone style and add the provider's logo icon (28 × 28) in the top-left corner, with the title indented 40 (`spacingLeft=52;spacingTop=10;`). For Azure the logo is `img/lib/azure2/other/Azure_A.svg` and the title is "Microsoft Azure". For other providers, use a logo only if the library has one; write its path relative, as for any image icon.
 - **A system with its own identity** (a named product or an in-house system that the diagram integrates with: an ERP, a legacy application, a partner platform) gets a zone of its own, titled `<name> · <what it is>`. Inside it: the system's name centered at size 20 in bold (above it, its logo, only if the person allowed logos from the internet), and one interface box for each interface the platform touches (an API, a database, a file drop, a webhook), named as the person named it. With a single interface box, the name goes above it. Place the boxes in the rows of the components they connect to, and give the arrow `exitY`/`entryY` values that keep it straight when the box and the icon centers differ by a few pixels. Arrows connect to the interface boxes, not to the zone. This shows what is being integrated instead of hiding it behind a generic icon.
@@ -192,8 +192,9 @@ A side with nothing in it gets no zone. When one side holds things of different 
 - *The main path is a straight horizontal line* on the middle row, passing through each group it visits. A simple pipeline is just this row.
 - *Inside a group,* what a component reads or writes sits directly above it (or below, if above is taken), and a second step of the same stage sits to its right.
 - *A second path* goes in its own group directly below the group it branches from, and continues to the right.
-- *A data group used by several stages* is the column after the last stage that uses it.
-- *The cross-cutting group* is a single row across the bottom of the platform, as wide as the groups above it, with its icons starting at the left. Draw no arrows to it, because they would touch everything; the exception is an arrow the person described (an alarm that sends an email).
+- *A data store used by a single component* (a raw-message bucket, an idempotency table) stays inside that component's group, directly above or below it, so it needs no group of its own and its arrow is straight. Never split one kind of data into two groups.
+- *A data group* (stores shared by several components) sits in the column right after the main-path stage that reads or writes it. When a later path (a second path, a worker) also uses it, that path reaches it with a bend; do not move the data group further right, because that leaves an empty column on the main path.
+- *The cross-cutting group* is a single row across the bottom of the platform, starting at the left edge of the groups above it and only as wide as its icons need (the same 200 step and side margins as any group). Draw no arrows to it, because they would touch everything; the exception is an arrow the person described (an alarm that sends an email).
 - *A second actor* goes directly below the first one and reaches the shared entry component from below. *A third party or interface box* sits in the row of the component that calls it.
 - *When two components want the same cell,* the later one along the main path moves one column to the right, together with whatever sits above and below it and everything after it.
 
@@ -201,7 +202,7 @@ A side with nothing in it gets no zone. When one side holds things of different 
 
 - *Direction* follows the data or the request, from who starts to who receives, even when the receiver technically polls.
 - *Type* is decided by one question: does the sender wait for the answer? If yes, it is a main-path arrow (blue), including an HTTPS call made from inside an asynchronous flow. If the message goes into or comes out of a queue, topic, event bus, schedule or file drop, it is asynchronous (orange). Logs, metrics, configuration, secrets lookups and deployment (CI/CD) are gray: they support the system and are not part of the flow. Failure paths and dead-letter queues are red.
-- *Labels:* every arrow that crosses a zone border gets its protocol, plus one word for the action when the same pair of zones has more than one crossing ("HTTPS · charge") or for the schedule when the person gave one ("SFTP · nightly"). Keep these labels to 14 characters or fewer so they fit in the gap between zones. Inside a zone, label only the arrow that goes into a messaging component, with the event's name in one or two words.
+- *Labels:* every arrow that crosses a zone border gets its protocol, plus one word for the action when the same pair of zones has more than one crossing ("HTTPS · charge") or for the schedule when the person gave one ("SFTP · nightly"). Keep these labels to 15 characters or fewer so they fit in the gap between zones. Inside a zone, label only the arrow that goes into a messaging component, with the event's name in one or two words.
 
 **Names.** The component name is the official product name; a component that is not a product (a browser, "payment gateway") gets a plain descriptive name. The role under it says what it does in this system in at most three words, starting with a verb, so labels of neighboring icons never touch. Title: `<system> · <what the view shows>`. Subtitle: one sentence.
 
@@ -212,7 +213,7 @@ The diagram should be as small as its content allows, because every unused pixel
 - Icons are 64 × 64, with origins on multiples of 10. Inside a group (or inside a zone without groups), icon origins step by 200 horizontally and 200 vertically. Between icons in different groups or zones, the distance comes from the margins below, keeping rows and columns aligned across groups.
 - A group's border is at least 50 from the edge of its icons on the left and right and 60 below them (labels are wider than icons), and 50 above them for its title. Long names need more: a label is about 8 wide per character at size 13, and the border must be at least 20 beyond the widest label in the group ("Microsoft Entra External ID" is about 220 wide, so its group needs 100 on each side of the icon, not 50). When an icon in the top row of a group has its label above, give that group 90 above its icons instead. Groups that start in the same row share the same top: use the highest one.
 - Neighboring groups are 40 apart, horizontally and vertically.
-- A zone's border is at least 40 beyond its groups (60 above them, for its title), or, for icons that are not in a group, 20 beyond their widest label and never less than 50 from the icon (100 below them, for the label). A side zone with a single actor is therefore narrow: do not widen it to balance the platform.
+- A zone's border is at least 40 beyond its groups (60 above them, for its title), or, for icons that are not in a group, 20 beyond their widest label and never less than 50 from the icon. Every zone, the platform included, ends 40 below the lowest thing inside it (a group border, or the label of an ungrouped icon); it never keeps an empty band at the bottom. A side zone with a single actor is therefore narrow: do not widen it to balance the platform.
 - An interface box is 180 × 50. Inside a system's zone, boxes are 40 from the border and stacked 30 apart; the system's name sits between them, centered.
 - These margins are minimums. Round every container outward so that its x, y, width and height are multiples of 10.
 - The gap between two zones is 100. The label of a crossing arrow sits in the middle of that gap. For a straight arrow, the label's `x` is `2 × (gap center − arrow start) / arrow length − 1`; for a bent arrow use the same formula along the path and check the result in the image.
@@ -337,6 +338,7 @@ Generate the image, open it and review it. Image viewers shrink large images, wh
 - With five or more platform components, none is outside a group, and no arrow goes to the cross-cutting group unless the person described it.
 - Shrink test: the component names are still readable with the image shown 1000 px wide. If they are not, the diagram has too many columns for one view: split it.
 - No icon has two arrows on the same side.
+- No empty column on the main path, no group wider than its content, and no side zone taller than its content plus 40.
 - Names of services, systems and vendors are written the same way across the diagram.
 - All text is in one language (see Language).
 - The legend matches the arrow types actually used.

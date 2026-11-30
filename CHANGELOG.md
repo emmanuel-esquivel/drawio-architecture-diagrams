@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.5 — 2026-11-30
+
+Tighter layouts, tested with four requests drawn from scratch.
+
+- Zones are only as tall as their content: side zones no longer stretch to the height of the platform, and no zone keeps an empty band at the bottom.
+- The data group sits right after the main-path stage that uses it, so the main path no longer has an empty column.
+- A data store used by a single component stays in that component's group instead of a group of its own.
+- The cross-cutting band is only as wide as its icons.
+- Interface boxes inside a system's zone start at the row they connect to.
+- The three example diagrams were redrawn with these rules.
+
 ## 1.0.4 — 2026-11-30
 
 - The three example diagrams were redrawn from scratch with the current rules, each by an agent that read only the skill.
