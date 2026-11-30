@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 — 2026-11-30
+
+From reviewing a diagram drawn with 1.0.1.
+
+- Arrows no longer run through a group title: the rule now says how to detect the collision, and the review checklist looks for it.
+- Group and zone borders are sized from the widest label, so long product names do not touch the border.
+- A side zone with a single actor stays narrow.
+
 ## 1.0.1 — 2026-11-30
 
 From a real run in a clean environment.

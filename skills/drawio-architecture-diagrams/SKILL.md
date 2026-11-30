@@ -210,9 +210,9 @@ A side with nothing in it gets no zone. When one side holds things of different 
 The diagram should be as small as its content allows, because every unused pixel shrinks the text when the image is placed in a slide.
 
 - Icons are 64 × 64, with origins on multiples of 10. Inside a group (or inside a zone without groups), icon origins step by 200 horizontally and 200 vertically. Between icons in different groups or zones, the distance comes from the margins below, keeping rows and columns aligned across groups.
-- A group's border is at least 50 from the edge of its icons on the left and right and 60 below them (labels are wider than icons), and 50 above them for its title. When an icon in the top row of a group has its label above, give that group 90 above its icons instead. Groups that start in the same row share the same top: use the highest one.
+- A group's border is at least 50 from the edge of its icons on the left and right and 60 below them (labels are wider than icons), and 50 above them for its title. Long names need more: a label is about 8 wide per character at size 13, and the border must be at least 20 beyond the widest label in the group ("Microsoft Entra External ID" is about 220 wide, so its group needs 100 on each side of the icon, not 50). When an icon in the top row of a group has its label above, give that group 90 above its icons instead. Groups that start in the same row share the same top: use the highest one.
 - Neighboring groups are 40 apart, horizontally and vertically.
-- A zone's border is at least 40 beyond its groups (60 above them, for its title), or 70 beyond the edge of icons that are not in a group (100 below them, for the label).
+- A zone's border is at least 40 beyond its groups (60 above them, for its title), or, for icons that are not in a group, 20 beyond their widest label and never less than 50 from the icon (100 below them, for the label). A side zone with a single actor is therefore narrow: do not widen it to balance the platform.
 - An interface box is 180 × 50. Inside a system's zone, boxes are 40 from the border and stacked 30 apart; the system's name sits between them, centered.
 - These margins are minimums. Round every container outward so that its x, y, width and height are multiples of 10.
 - The gap between two zones is 100. The label of a crossing arrow sits in the middle of that gap. For a straight arrow, the label's `x` is `2 × (gap center − arrow start) / arrow length − 1`; for a bent arrow use the same formula along the path and check the result in the image.
@@ -297,7 +297,7 @@ For the dashed stroke add `dashed=1;dashPattern=8 4;` or `dashed=1;dashPattern=2
 - Use only the types the diagram needs. A simple diagram can carry a single type.
 - **One arrow per side of an icon.** Two arrows leaving the same side run side by side and read as one. A component with three or four connections uses three or four different sides: place its neighbors so that this is possible (next on the main path to the right, a secondary target below, a supporting component above) before writing coordinates.
 - A component's label goes on a side with no arrow (entering or leaving): below by default, above when the bottom carries an arrow. When all four sides carry arrows, put the label in the upper-right corner, which no orthogonal arrow crosses: replace the label properties of the base style with `labelPosition=right;verticalLabelPosition=top;align=left;verticalAlign=bottom;spacingLeft=-20;spacingBottom=4;`.
-- If an arrow has to enter a group through the corner where its title is, right-align that group's title (`align=right;spacingRight=12;`) instead of bending the arrow.
+- No arrow may run through a title. A group's title occupies the top-left of the group, about 8 wide per character. Before writing an arrow that enters a group from above, compare its x with the end of the title: if it falls inside the title or within 20 of it, right-align that group's title (`align=right;spacingRight=12;`) instead of bending the arrow.
 - Arrows are straight whenever source and target share a row or column. When a bend is needed, use one bend, or two with waypoints, and keep every segment at least 30 away from icons and labels it does not connect.
 - Every arrow that crosses a boundary carries its protocol or action (for example "HTTPS · charge", "SFTP · nightly"), in the arrow's color and on a white background. The boundary crossings are where integrations break, so that is the information readers look for.
 - With a **corporate palette**, replace the four colors with the brand's and keep the stroke difference between types.
@@ -330,7 +330,7 @@ For the dashed stroke add `dashed=1;dashPattern=8 4;` or `dashed=1;dashPattern=2
 Generate the image, open it and review it. Image viewers shrink large images, which hides small text and cut edges: run the export with `--review` and look at the overview first, then at each full-size tile. Do not deliver without looking at it: XML that reads fine routinely renders with overlapping labels or arrows through boxes.
 
 - No icon came out as an empty box.
-- No text is cut off or overlapping icons, arrows or other text.
+- No text is cut off or overlapping icons, arrows or other text. Look specifically at every group title that has an arrow entering the group from above, and at every label longer than twenty characters against its group's border.
 - No arrow is loose or crossing a box: every one leaves an element and reaches another (the samples in the legend are the exception).
 - Nothing is missing compared with the XML: arrows, numbers, journey box and legend are all there, and the image is not cut: the last zone and the legend are fully visible with a blank margin after them.
 - Icons are the same size and aligned to the grid; the main path is a straight line; spacing is even inside each group.
