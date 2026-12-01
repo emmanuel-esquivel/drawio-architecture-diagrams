@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — 2026-12-01
+
+From a blind review of the examples by a reader who had not seen the rules.
+
+- Arrow labels have their own darker colors, so every label passes 4.5:1 contrast on white. The review checks it.
+- Support arrows leave the component that uses the supporting service. When most components use it, a gray note in the band ("all functions") replaces the arrows.
+- Sign-in reads as two steps: the user signs in with the identity provider on the main path, and the entry component validates the token with a gray arrow.
+- Red is only for failure routing (dead-letter queues, quarantine). Alerts and notifications are gray control arrows.
+- Journey numbers sit on their arrow's first straight segment, always on the same side.
+- New footer: journey, notes and legend in one row under the zones, same top and height.
+- A system with its own identity no longer repeats its name in large type inside its zone.
+- When a crossing cannot be avoided, the line jumps the other with a small arc.
+- The four examples were redrawn, with their content fixed: the ERP webhook passes through the firewall, the payment result has a source, and the executive view shows the nightly trigger.
+
 ## 1.1.2 — 2026-12-01
 
 Provider-neutral rules, checked on AWS, Azure, Google Cloud, on-premises and a hybrid case.

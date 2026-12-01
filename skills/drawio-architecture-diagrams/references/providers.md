@@ -42,12 +42,12 @@ In every case:
 ## On-premises and private data centers
 
 - **Zone:** the zone style, titled by the site or system ("Data center · Monterrey", "ERP · on-premises"). Do not use a cloud container.
-- **Icons:** the generic family from `SKILL.md` (server, database, folder, users). For a named product (an ERP, a mainframe, a legacy app) follow the "system with its own identity" rule: name and interface boxes, logo only with permission.
+- **Icons:** the generic family from `SKILL.md` (server, database, folder, users). For a named product (an ERP, a mainframe, a legacy app) follow the "system with its own identity" rule: its own zone with interface boxes, logo only with permission.
 - Networking products (Cisco and others) have their own libraries; search them by name and keep their colors.
 
 ## SaaS and other products
 
-- A SaaS the platform integrates with is a system with its own identity: zone, name and interface boxes.
+- A SaaS the platform integrates with is a system with its own identity: its own zone with interface boxes.
 - When the search returns its logo as an embedded image or named shape, it can be used. A logo under `icons.diagrams.net` or downloaded from the vendor needs the person's permission.
 
 ## More than one provider
