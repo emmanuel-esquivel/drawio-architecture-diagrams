@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versión-1.0.6-blue?style=for-the-badge" alt="Versión 1.0.6">
+  <img src="https://img.shields.io/badge/versión-1.1.0-blue?style=for-the-badge" alt="Versión 1.1.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/salida-.drawio_+_PNG-F08705?style=for-the-badge" alt="Salida: .drawio y PNG">
   <img src="https://img.shields.io/badge/idioma_del_diagrama-el_tuyo-purple?style=for-the-badge" alt="Idioma del diagrama: el tuyo">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <sub>Dibujado por un agente con esta skill a partir de una petición de cinco oraciones en español, sin retoques manuales. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Archivo editable</a>.</sub>
+  <sub>Dibujado por un agente con esta skill a partir de una petición corta en español, sin retoques manuales. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Archivo editable</a>.</sub>
 </p>
 
 ---
@@ -42,7 +42,7 @@ Una skill para agentes que fija **cómo** se ve un diagrama de arquitectura o de
 - [Cómo funciona](#cómo-funciona)
 - [Qué obtienes](#qué-obtienes)
 - [Ejemplos](#ejemplos)
-- [Con y sin la skill](#con-y-sin-la-skill)
+- [Qué agrega](#qué-agrega)
 - [Cómo se compara con otras skills de draw.io](#cómo-se-compara-con-otras-skills-de-drawio)
 - [Inicio rápido](#inicio-rápido)
 - [Uso](#uso)
@@ -109,7 +109,9 @@ Esta skill le da al agente un sistema de diseño pequeño y estricto, y una ruti
 | **Zonas** | La nube en el contenedor de su proveedor, con su logo y su contexto (región, ambiente); los sistemas que integras como caja propia con las interfaces que exponen; cada una con su fondo suave |
 | **Grupos por función** | Cada componente vive en un grupo con el nombre de su etapa: entrada, procesamiento, datos, mensajería, más un grupo por camino cuando hay dos, y una banda transversal de seguridad y operación |
 | **Flechas por tipo** | Síncrona, asíncrona, control interno y errores, distinguidas por color y trazo |
-| **Recorrido numerado** | Si lo pides: números en el diagrama y un recuadro que los narra |
+| **Recorrido numerado** | Para audiencia técnica, cuando el diagrama cuenta un flujo con orden: números en el diagrama y un recuadro que los narra |
+| **Soporte e inicio de sesión** | La autenticación de los usuarios se dibuja como parte del flujo; secretos, monitoreo y despliegue aparecen con una flecha cada uno que muestra quién los usa |
+| **Panel de notas** | Las decisiones de diseño o restricciones que diste, junto al dibujo |
 | **Leyenda** | Solo cuando el diagrama usa más de un tipo de flecha |
 | **Tu idioma** | Las preguntas, las respuestas y cada etiqueta siguen el idioma en el que escribes |
 | **Tu marca** | Cambia la paleta estándar por tus colores institucionales respondiendo una pregunta |
@@ -117,40 +119,40 @@ Esta skill le da al agente un sistema de diseño pequeño y estricto, y una ruti
 
 ## Ejemplos
 
-**Una vista técnica.** Tres zonas, el contenedor de AWS con cuatro grupos por función, dos tipos de flecha y leyenda. Se pidió en español, así que todas las etiquetas están en español. Es la imagen del inicio de la página.
+**Una vista técnica.** Tres zonas del mismo alto, el contenedor de AWS con sus grupos, el inicio de sesión como parte del flujo, flechas de soporte a secretos y bitácoras, recorrido numerado y leyenda. Se pidió en español, así que todas las etiquetas están en español. Es la imagen del inicio de la página.
 
-**Una integración densa con dos caminos.** Dos sistemas con sus interfaces, un camino directo y uno de respaldo como grupos separados, rutas de error y una banda transversal de seguridad y operación. Quince componentes, exportado una sola vez.
+**Una integración densa con dos caminos.** Dos sistemas con sus interfaces, un camino directo y uno de respaldo como grupos separados, rutas de error, una banda transversal con sus flechas de soporte y un recorrido de seis pasos.
 
 <p align="center">
   <img src="docs/example_middleware_two_paths.png" alt="Middleware entre un sistema de almacén y un ERP en AWS, con camino directo y camino de respaldo" width="900">
 </p>
 
-**Una vista ejecutiva.** Pocos componentes y sin detalle de configuración, por eso no lleva grupos. El ERP y el CRM aparecen como cajas propias con la interfaz que cada uno expone. Se pidió en inglés.
+**Una vista técnica en Azure.** Inicio de sesión, despliegue desde CI/CD, detalle de configuración bajo cada componente, flechas de soporte, recorrido y un panel con las decisiones de diseño que venían en el pedido.
+
+<p align="center">
+  <img src="docs/example_azure_serverless.png" alt="Aplicación web serverless en Azure con inicio de sesión, despliegue, monitoreo y decisiones de diseño" width="900">
+</p>
+
+**Una vista ejecutiva.** La misma skill con la audiencia en ejecutiva: solo el flujo principal, sin componentes de soporte ni recorrido. El ERP y el CRM aparecen como cajas propias con la interfaz que cada uno expone. Se pidió en inglés.
 
 <p align="center">
   <img src="docs/example_azure_integration.png" alt="Vista ejecutiva de una integración nocturna de ERP a CRM pasando por Azure" width="900">
 </p>
 
-Los tres archivos fuente están en [`skills/drawio-architecture-diagrams/assets/`](skills/drawio-architecture-diagrams/assets/). Ábrelos en draw.io para ver cómo están armados.
+Los cuatro archivos fuente están en [`skills/drawio-architecture-diagrams/assets/`](skills/drawio-architecture-diagrams/assets/). Ábrelos en draw.io para ver cómo están armados.
 
-## Con y sin la skill
-
-El mismo pedido de cinco oraciones, al mismo agente y en el mismo equipo.
-
-| Sin la skill | Con la skill |
-|---|---|
-| <img src="docs/without_skill.png" alt="Diagrama dibujado sin la skill" width="440"> | <img src="docs/example.png" alt="Diagrama dibujado con la skill" width="440"> |
+## Qué agrega
 
 Un agente capaz ya dibuja un diagrama correcto por su cuenta. Lo que la skill agrega es lo que lo deja listo para un documento:
 
-| | Sin | Con |
+| | Un agente por su cuenta | Con la skill |
 |---|---|---|
-| Zonas | Solo la nube es un contenedor; clientes y terceros quedan sueltos | Una zona por cada frontera real, cada una con su fondo |
-| Grupos por función | Ninguno | Cada componente en un grupo con el nombre de su etapa: entrada, datos, procesamiento, mensajería |
-| Flechas | Un solo estilo para todo | Lo síncrono y lo asíncrono se distinguen por color y trazo, con leyenda |
-| Acomodo | Donde quepan las cosas | Camino principal en una línea recta, lo que lee y escribe arriba, lo que pasa después abajo |
-| Etiquetas | Dos quedan sobre el borde de la nube | Se revisan en la imagen exportada y se mueven |
-| Terceros | Cajas punteadas sin icono | Iconos de la misma familia que el resto |
+| Zonas | Solo la nube es un contenedor; clientes y terceros quedan sueltos | Una zona por cada frontera real, todas del mismo alto, cada una con su fondo |
+| Grupos por función | Ninguno | Cada componente en un grupo con el nombre de su etapa, en una cuadrícula alineada |
+| Flechas | Un solo estilo para todo | Síncrona, asíncrona, soporte y error se distinguen por color y trazo, con leyenda |
+| Acomodo | Donde quepan las cosas | Camino principal en línea recta, un segundo camino en su propio grupo, seguridad y operación en una banda |
+| Piezas de soporte | Suelen faltar, o se conectan con todo | Inicio de sesión en el flujo; secretos, monitoreo y despliegue con una flecha cada uno |
+| Etiquetas | Algunas quedan sobre bordes | Se revisan en la imagen exportada y se mueven |
 | Siguiente diagrama | Otro estilo distinto | El mismo estilo y las mismas reglas de acomodo |
 
 ## Cómo se compara con otras skills de draw.io
@@ -231,9 +233,9 @@ El agente las hace en un solo mensaje y se salta las que ya respondiste. Si deja
 | # | Pregunta | Por defecto |
 |---|---|---|
 | 1 | Lienzo: ajustado al contenido, o una página fija (16:9, 4:3, carta, A4, A3) | Ajustado al contenido |
-| 2 | Audiencia: ejecutiva o técnica | Técnica |
+| 2 | Audiencia: ejecutiva (solo el flujo principal) o técnica (componentes de soporte, recorrido, detalle) | Técnica |
 | 3 | Paleta: estándar o institucional | Estándar |
-| 4 | Recorrido numerado (no se pregunta; dilo si lo quieres) | Apagado |
+| 4 | Recorrido numerado (no se pregunta) | Activo en diagramas técnicos que cuentan un flujo con orden |
 | 5 | Iconos de internet, solo si algún componente no tiene icono oficial | Iconos genéricos de draw.io |
 
 ## El estilo de un vistazo
@@ -251,7 +253,7 @@ El agente las hace en un solo mensaje y se salta las que ya respondiste. Si deja
 
 **Texto.** Helvetica en cuatro tamaños: 26 para el título, 14 para subtítulo y títulos de zona, 13 para grupos y componentes, 12 para etiquetas de flecha y notas. Los iconos miden 64 × 64. Los tamaños son grandes a propósito, porque los diagramas casi siempre se leen dentro de una diapositiva o un documento a la mitad de su tamaño real.
 
-**Acomodo.** Reglas fijas de ubicación: el camino principal en línea recta, un grupo por etapa, lo que un componente lee y escribe junto a él, un segundo camino debajo, y seguridad y operación en una banda al fondo. Eso hace que un diagrama se parezca al siguiente.
+**Acomodo.** Todas las zonas comparten borde superior e inferior. Dentro de la plataforma, los grupos forman una cuadrícula alineada: el camino principal en línea recta, un grupo por etapa, un segundo camino en su propio grupo, y seguridad y operación en una banda al fondo con una flecha de soporte por componente.
 
 **Lo que se deja fuera a propósito.** Pies de página, sellos de "borrador", sombras, degradados y decoración.
 

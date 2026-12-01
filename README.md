@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.6-blue?style=for-the-badge" alt="Version 1.0.6">
+  <img src="https://img.shields.io/badge/version-1.1.0-blue?style=for-the-badge" alt="Version 1.1.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/output-.drawio_+_PNG-F08705?style=for-the-badge" alt="Output: .drawio and PNG">
   <img src="https://img.shields.io/badge/diagram_language-yours-purple?style=for-the-badge" alt="Diagram language: yours">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <sub>Drawn by an agent with this skill from a five-sentence request in Spanish, with no manual touch-ups. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Editable file</a>.</sub>
+  <sub>Drawn by an agent with this skill from a short request in Spanish, with no manual touch-ups. <a href="skills/drawio-architecture-diagrams/assets/example.drawio">Editable file</a>.</sub>
 </p>
 
 ---
@@ -42,7 +42,7 @@ An agent skill that fixes **how** an architecture or integration diagram looks, 
 - [How it works](#how-it-works)
 - [What you get](#what-you-get)
 - [Examples](#examples)
-- [With and without the skill](#with-and-without-the-skill)
+- [What it adds](#what-it-adds)
 - [How it compares to other draw.io skills](#how-it-compares-to-other-drawio-skills)
 - [Quick start](#quick-start)
 - [Usage](#usage)
@@ -108,7 +108,9 @@ This skill gives the agent a small, strict design system and a review routine:
 | **Zones** | The cloud in its provider's container with its logo and context (region, environment); systems you integrate with as their own box with the interfaces they expose; each with its own soft background |
 | **Functional groups** | Every component sits in a group named for its stage: ingress, processing, data, messaging, plus one group per path when there are two, and a cross-cutting band for security and operations |
 | **Typed arrows** | Synchronous, asynchronous, internal control and errors, told apart by color and stroke |
-| **Numbered journey** | On request: step numbers on the diagram and a box that narrates them |
+| **Numbered journey** | For technical audiences, when the diagram tells an ordered flow: step numbers on the diagram and a box that narrates them |
+| **Support and sign-in** | How users authenticate is drawn as part of the flow; secrets, monitoring and deployment appear with one arrow each showing who uses them |
+| **Notes panel** | Design decisions or constraints you gave, kept next to the picture |
 | **Legend** | Added only when the diagram uses more than one arrow type |
 | **Your language** | Questions, replies and every label follow the language you write in |
 | **Your brand** | Swap the standard palette for your corporate colors by answering one question |
@@ -116,40 +118,40 @@ This skill gives the agent a small, strict design system and a review routine:
 
 ## Examples
 
-**A technical view.** Three zones, the AWS container with four functional groups, two arrow types and a legend. Requested in Spanish, so every label is in Spanish. This is the image at the top of the page.
+**A technical view.** Three zones of equal height, the AWS container with its groups, sign-in as part of the flow, support arrows to secrets and logs, a numbered journey and a legend. Requested in Spanish, so every label is in Spanish. This is the image at the top of the page.
 
-**A dense integration with two paths.** Two systems with their interfaces, a direct path and a fallback path as separate groups, error routes and a cross-cutting band for security and operations. Fifteen components, exported once.
+**A dense integration with two paths.** Two systems with their interfaces, a direct path and a fallback path as separate groups, error routes, a cross-cutting band with its support arrows and a six-step journey.
 
 <p align="center">
   <img src="docs/example_middleware_two_paths.png" alt="Middleware between a warehouse system and an ERP on AWS, with a direct path and a fallback path" width="900">
 </p>
 
-**An executive view.** Few components, no configuration detail, so no groups. The ERP and the CRM appear as their own boxes with the interface each one exposes. Requested in English.
+**A technical view on Azure.** Sign-in, deployment from CI/CD, configuration details under each component, support arrows, a journey and a panel with the design decisions given in the request.
+
+<p align="center">
+  <img src="docs/example_azure_serverless.png" alt="Serverless web app on Azure with sign-in, deployment, monitoring and design decisions" width="900">
+</p>
+
+**An executive view.** The same skill with the audience set to executive: the main flow only, no supporting components, no journey. The ERP and the CRM appear as their own boxes with the interface each one exposes. Requested in English.
 
 <p align="center">
   <img src="docs/example_azure_integration.png" alt="Executive view of a nightly ERP to CRM integration through Azure" width="900">
 </p>
 
-The three source files are in [`skills/drawio-architecture-diagrams/assets/`](skills/drawio-architecture-diagrams/assets/). Open them in draw.io to see how they are built.
+The four source files are in [`skills/drawio-architecture-diagrams/assets/`](skills/drawio-architecture-diagrams/assets/). Open them in draw.io to see how they are built.
 
-## With and without the skill
-
-The same five-sentence request, given to the same agent on the same machine.
-
-| Without the skill | With the skill |
-|---|---|
-| <img src="docs/without_skill.png" alt="Diagram drawn without the skill" width="440"> | <img src="docs/example.png" alt="Diagram drawn with the skill" width="440"> |
+## What it adds
 
 A capable agent already draws a correct diagram on its own. What the skill adds is what makes it ready for a document:
 
-| | Without | With |
+| | An agent on its own | With the skill |
 |---|---|---|
-| Zones | Only the cloud is a container; clients and third parties float outside | One zone per real boundary, each with its own background |
-| Functional groups | None | Every component in a group named for its stage: ingress, data, processing, messaging |
-| Arrows | One style for everything | Synchronous and asynchronous told apart by color and stroke, with a legend |
-| Layout | Wherever things fit | Main path on one straight line, what it reads and writes above, what happens afterwards below |
-| Labels | Two sit on the cloud border | Checked in the exported image and moved |
-| Third parties | Plain dashed boxes | Icons in the same family as the rest |
+| Zones | Only the cloud is a container; clients and third parties float outside | One zone per real boundary, all the same height, each with its own background |
+| Functional groups | None | Every component in a group named for its stage, on an aligned grid |
+| Arrows | One style for everything | Synchronous, asynchronous, support and error told apart by color and stroke, with a legend |
+| Layout | Wherever things fit | Main path on one straight line, a second path in its own group, security and operations in a band |
+| Supporting pieces | Often left out, or wired to everything | Sign-in in the flow; secrets, monitoring and deployment with one arrow each |
+| Labels | Some sit on borders | Checked in the exported image and moved |
 | Next diagram | A different style again | The same style and the same layout rules |
 
 ## How it compares to other draw.io skills
@@ -230,9 +232,9 @@ The agent asks them in a single message and skips any you already answered. Leav
 | # | Question | Default |
 |---|---|---|
 | 1 | Canvas: fit to content, or a fixed page (16:9, 4:3, letter, A4, A3) | Fit to content |
-| 2 | Audience: executive or technical | Technical |
+| 2 | Audience: executive (main flow only) or technical (support components, journey, details) | Technical |
 | 3 | Palette: standard or corporate | Standard |
-| 4 | Numbered journey (not asked; say so if you want it) | Off |
+| 4 | Numbered journey (not asked) | On for technical diagrams that tell an ordered flow |
 | 5 | Icons from the internet, asked only when a component has no official icon | Generic draw.io icons |
 
 ## The style at a glance
@@ -250,7 +252,7 @@ The agent asks them in a single message and skips any you already answered. Leav
 
 **Text.** Helvetica in four sizes: 26 for the title, 14 for subtitle and zone titles, 13 for groups and components, 12 for arrow labels and notes. Icons are 64 × 64. Sizes are large on purpose, because diagrams are usually read inside a slide or a document at half their real size.
 
-**Layout.** Fixed placement rules: the main path on a straight line, one group per stage, what a component reads and writes next to it, a second path below, and security and operations in a band at the bottom. That is what keeps one diagram looking like the next.
+**Layout.** All zones share top and bottom. Inside the platform, groups form an aligned grid: the main path on a straight line, one group per stage, a second path in its own group, and security and operations in a band at the bottom with one support arrow per component.
 
 **Left out on purpose.** Footers, "draft" stamps, shadows, gradients and decoration.
 

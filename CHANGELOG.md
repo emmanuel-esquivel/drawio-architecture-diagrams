@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — 2026-11-30
+
+Technical diagrams explain more, and layouts are balanced again.
+
+- The audience now sets the level of detail. Technical (the default) shows supporting components, a configuration detail under each component when given, the numbered journey for ordered flows and a notes panel for decisions or constraints. Executive shows the main flow only.
+- Sign-in is part of the flow: the identity provider sits in Ingress with a main-path arrow.
+- Support arrows are back, one per supporting component, from the border of the group that uses it straight down into the cross-cutting band.
+- Deployment is an actor with a single arrow to the platform.
+- Balance: all zones share top and bottom, groups form a grid of aligned edges, and the cross-cutting band spans the full width with its icons spread evenly. This replaces the tight-wrap sizing of 1.0.5 and 1.0.6, which left diagrams lopsided.
+- When only a goal is given, the proposed set includes the supporting pieces a real system needs, declared as assumptions.
+- Examples redrawn; new technical example on Azure.
+
 ## 1.0.6 — 2026-11-30
 
 Removes the empty space that remained, tested with four requests drawn from scratch.

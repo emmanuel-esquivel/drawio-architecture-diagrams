@@ -11,13 +11,13 @@
           <mxGeometry x="40" y="60" width="800" height="40" as="geometry"/>
         </mxCell>
         <mxCell id="zErp" value="ERP · on-premises system" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="100" width="260" height="170" as="geometry"/>
+          <mxGeometry x="40" y="100" width="260" height="190" as="geometry"/>
         </mxCell>
         <mxCell id="zAz" value="&lt;b&gt;Microsoft Azure&lt;/b&gt;" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F3FAF6;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=52;spacingTop=10;fontSize=14;fontStyle=0;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="400" y="100" width="610" height="190" as="geometry"/>
         </mxCell>
         <mxCell id="zCrm" value="CRM · target system" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1110" y="100" width="260" height="170" as="geometry"/>
+          <mxGeometry x="1110" y="100" width="260" height="190" as="geometry"/>
         </mxCell>
         <mxCell id="azLogo" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/other/Azure_A.svg;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="410" y="110" width="28" height="28" as="geometry"/>
