@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.1-blue?style=for-the-badge" alt="Version 1.1.1">
+  <img src="https://img.shields.io/badge/version-1.1.2-blue?style=for-the-badge" alt="Version 1.1.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/output-.drawio_+_PNG-F08705?style=for-the-badge" alt="Output: .drawio and PNG">
   <img src="https://img.shields.io/badge/diagram_language-yours-purple?style=for-the-badge" alt="Diagram language: yours">
@@ -33,6 +33,8 @@
 </p>
 
 ---
+
+**Scope:** software architecture and system integration, at technical or executive level, on any cloud, platform or stack. Not business processes, sequences or data models.
 
 An agent skill that fixes **how** an architecture or integration diagram looks, so you only have to say **what** is in it. You describe the systems and how they connect; the agent returns an editable `.drawio` and a PNG with official icons, clear zones, typed arrows and a legend, the same way every time.
 
@@ -278,6 +280,7 @@ docs/                         Images used in this README
 skills/
   drawio-architecture-diagrams/
     SKILL.md                  The skill: style rules, questions, review checklist
+    references/providers.md   Icons, containers and logos per provider and platform
     references/setup.md       Installation steps, read only when something is missing
     scripts/export_drawio.py  Finds draw.io on Windows, macOS or Linux and exports
     assets/                   Finished example diagrams
@@ -298,7 +301,7 @@ The agent tells you before drawing and offers to install it. If you decline, you
 No, but diagrams come out better with it. With the MCP the agent looks up the exact name of each icon. Without it the agent relies on the names it remembers and checks in the exported image that none came out empty.
 
 **Which clouds and products does it cover?**
-Any. The style does not depend on the vendor, and the draw.io library already includes AWS, Azure, Google Cloud, Kubernetes, Cisco and many others. For a product without an icon, the agent uses a generic one or, if you allow it, downloads the official logo and embeds it in the file.
+Any. The rules do not depend on the vendor; only the icon details change, and they live in [`references/providers.md`](skills/drawio-architecture-diagrams/references/providers.md), with AWS, Azure, Google Cloud, Kubernetes, on-premises and SaaS covered. The draw.io library already includes their icons. For a product without an icon, the agent uses a generic one or, if you allow it, downloads the official logo and embeds it in the file.
 
 **Can I use my company's colors instead of the standard ones?**
 Yes. Say so when the agent asks about the palette and give it the colors or the brand manual. It replaces the four arrow colors and the zone backgrounds and keeps the difference in stroke between arrow types.
@@ -310,7 +313,7 @@ Ask for the change in the same conversation or point the agent to the `.drawio` 
 Past about 25 components the agent splits the diagram into an overview and detail views and tells you, because a single crowded diagram cannot be read at screen size.
 
 **What kinds of diagram does it not do?**
-Business-process, sequence and data-model diagrams. The agent says they are out of scope and asks how you want to proceed.
+Business-process (BPMN), sequence, data-model, org charts or value streams. It does draw an executive view of which systems talk to which. For anything else, the agent says it is out of scope and asks how you want to proceed.
 
 ## Contributing
 

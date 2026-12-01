@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.2 — 2026-12-01
+
+Provider-neutral rules, checked on AWS, Azure, Google Cloud, on-premises and a hybrid case.
+
+- Provider details (preferred icon variants, containers, logos and known search gaps) moved to `references/providers.md`, with AWS, Azure, Google Cloud, Kubernetes, on-premises and SaaS covered at the same level. `SKILL.md` keeps only general rules.
+- A single resource goes beside its component instead of adding a row for it; failure destinations such as a dead-letter queue stay below their sender in the same group.
+- People who only consume the result sit after the platform, with the arrow pointing to them.
+- Zones and groups are never narrower than their title.
+- The README states the scope: software architecture and integration, not business processes, sequences or data models.
+- The store and middleware examples were redrawn.
+
 ## 1.1.1 — 2026-12-01
 
 Rules that hold for any architecture, tested on a data platform on Google Cloud as well as on the examples.

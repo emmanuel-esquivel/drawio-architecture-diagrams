@@ -58,7 +58,7 @@
         <mxCell id="entra" value="&lt;b&gt;Microsoft Entra External ID&lt;/b&gt;&lt;br&gt;&lt;i&gt;Authenticates users&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/identity/External_ID.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="450" y="490" width="64" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="api" value="&lt;b&gt;Azure Functions&lt;/b&gt;&lt;br&gt;&lt;i&gt;Serves HTTP API · Flex&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/compute/Function_Apps.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="api" value="&lt;b&gt;Azure Functions&lt;/b&gt;&lt;br&gt;&lt;i&gt;Serves HTTP API&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/compute/Function_Apps.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="730" y="250" width="64" height="64" as="geometry"/>
         </mxCell>
         <mxCell id="cosmos" value="&lt;b&gt;Azure Cosmos DB&lt;/b&gt;&lt;br&gt;&lt;i&gt;Stores data · serverless&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/databases/Azure_Cosmos_DB.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">

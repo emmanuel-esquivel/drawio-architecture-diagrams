@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versión-1.1.1-blue?style=for-the-badge" alt="Versión 1.1.1">
+  <img src="https://img.shields.io/badge/versión-1.1.2-blue?style=for-the-badge" alt="Versión 1.1.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/salida-.drawio_+_PNG-F08705?style=for-the-badge" alt="Salida: .drawio y PNG">
   <img src="https://img.shields.io/badge/idioma_del_diagrama-el_tuyo-purple?style=for-the-badge" alt="Idioma del diagrama: el tuyo">
@@ -33,6 +33,8 @@
 </p>
 
 ---
+
+**Alcance:** arquitectura de software e integración entre sistemas, en nivel técnico o ejecutivo, en cualquier nube, plataforma o stack. No procesos de negocio, secuencias ni modelos de datos.
 
 Una skill para agentes que fija **cómo** se ve un diagrama de arquitectura o de integración, para que tú solo digas **qué** lleva. Describes los sistemas y cómo se conectan; el agente devuelve un `.drawio` editable y un PNG con iconos oficiales, zonas claras, flechas por tipo y leyenda, igual cada vez.
 
@@ -279,6 +281,7 @@ docs/                         Imágenes de este README
 skills/
   drawio-architecture-diagrams/
     SKILL.md                  La skill: reglas de estilo, preguntas y lista de revisión
+    references/providers.md   Iconos, contenedores y logos por proveedor y plataforma
     references/setup.md       Pasos de instalación, se lee solo si falta algo
     scripts/export_drawio.py  Encuentra draw.io en Windows, macOS o Linux y exporta
     assets/                   Diagramas de ejemplo terminados
@@ -299,7 +302,7 @@ El agente te avisa antes de dibujar y te ofrece instalarlo. Si no quieres, igual
 No, pero los diagramas salen mejor con él. Con el MCP el agente busca el nombre exacto de cada icono. Sin él usa los nombres que recuerda y comprueba en la imagen exportada que ninguno haya salido vacío.
 
 **¿Qué nubes y productos cubre?**
-Cualquiera. El estilo no depende del proveedor, y la biblioteca de draw.io ya incluye AWS, Azure, Google Cloud, Kubernetes, Cisco y muchos más. Para un producto sin icono, el agente usa uno genérico o, si lo autorizas, descarga el logo oficial y lo incrusta en el archivo.
+Cualquiera. Las reglas no dependen del proveedor; solo cambian los detalles de iconos, que están en [`references/providers.md`](skills/drawio-architecture-diagrams/references/providers.md), con AWS, Azure, Google Cloud, Kubernetes, instalaciones locales y SaaS. La biblioteca de draw.io ya incluye sus iconos.
 
 **¿Puedo usar los colores de mi empresa en lugar de los estándar?**
 Sí. Dilo cuando el agente pregunte por la paleta y dale los colores o el manual de marca. Sustituye los cuatro colores de flecha y los fondos de zona, y conserva la diferencia de trazo entre tipos de flecha.
@@ -311,7 +314,7 @@ Pide el cambio en la misma conversación o indícale al agente el archivo `.draw
 Al pasar de unos 25 componentes, el agente parte el diagrama en una vista general y vistas de detalle y te avisa, porque un solo diagrama saturado no se puede leer a tamaño de pantalla.
 
 **¿Qué tipos de diagrama no hace?**
-Diagramas de proceso de negocio, de secuencia y de modelo de datos. El agente avisa que quedan fuera y pregunta cómo quieres seguir.
+Procesos de negocio (BPMN), secuencia, modelo de datos, organigramas o cadenas de valor. Sí dibuja una vista ejecutiva de qué sistemas hablan con cuáles. Para lo demás, el agente avisa que queda fuera y pregunta cómo quieres seguir.
 
 ## Contribuir
 
