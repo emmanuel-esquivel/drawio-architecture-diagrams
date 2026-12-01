@@ -1,76 +1,278 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Arquitectura" id="arch">
-    <mxGraphModel dx="2180" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2180" pageHeight="1600" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1920" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2140" pageHeight="1380" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="&lt;b&gt;Middleware WMS–ERP&lt;/b&gt; · arquitectura de integración" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="1200" height="36" as="geometry"/></mxCell>
-        <mxCell id="sub" value="Cómo los eventos del almacén llegan al ERP por un camino directo y uno de respaldo, y cómo se asegura y opera la plataforma en AWS." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#5A6B7B;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="1400" height="24" as="geometry"/></mxCell>
-        <mxCell id="z_wms" value="WMS · almacén, centro de datos" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="40" y="100" width="260" height="1300" as="geometry"/></mxCell>
-        <mxCell id="z_aws" value="&lt;b&gt;AWS Cloud&lt;/b&gt; · región us-east-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;strokeWidth=1.5;fillColor=#F3FAF6;verticalAlign=top;align=left;spacingLeft=36;spacingTop=2;fontColor=#232F3E;dashed=0;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="400" y="100" width="1380" height="1300" as="geometry"/></mxCell>
-        <mxCell id="z_erp" value="ERP · sistema empresarial" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1880" y="100" width="260" height="1040" as="geometry"/></mxCell>
-        <mxCell id="z_ti" value="Personas" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1880" y="1180" width="260" height="220" as="geometry"/></mxCell>
-        <mxCell id="g_in" value="&lt;b&gt;Entrada&lt;/b&gt; · punto único" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="440" y="460" width="400" height="220" as="geometry"/></mxCell>
-        <mxCell id="g_ing" value="&lt;b&gt;Ingesta&lt;/b&gt; · valida y registra" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="860" y="200" width="260" height="740" as="geometry"/></mxCell>
-        <mxCell id="g_dir" value="&lt;b&gt;Camino directo&lt;/b&gt; · entrega al ERP" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1160" y="460" width="580" height="220" as="geometry"/></mxCell>
-        <mxCell id="g_res" value="&lt;b&gt;Camino de respaldo&lt;/b&gt; · reintentos" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=right;spacingRight=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1160" y="720" width="580" height="420" as="geometry"/></mxCell>
-        <mxCell id="g_ops" value="&lt;b&gt;Seguridad y operación&lt;/b&gt; · transversal" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=right;spacingRight=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="440" y="1180" width="1300" height="180" as="geometry"/></mxCell>
-        <mxCell id="wms_name" value="WMS" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="80" y="507" width="180" height="30" as="geometry"/></mxCell>
-        <mxCell id="wms_box" value="&lt;b&gt;Eventos del almacén&lt;/b&gt;&lt;br&gt;HTTPS con token" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="80" y="557" width="180" height="50" as="geometry"/></mxCell>
-        <mxCell id="erp_hook" value="&lt;b&gt;Webhook&lt;/b&gt;&lt;br&gt;avisa cambios" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1920" y="140" width="180" height="50" as="geometry"/></mxCell>
-        <mxCell id="erp_name" value="ERP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1920" y="358" width="180" height="30" as="geometry"/></mxCell>
-        <mxCell id="erp_api" value="&lt;b&gt;API JSON&lt;/b&gt;&lt;br&gt;HTTPS con llave de API" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1920" y="557" width="180" height="50" as="geometry"/></mxCell>
-        <mxCell id="waf" value="&lt;b&gt;AWS WAF&lt;/b&gt;&lt;br&gt;&lt;i&gt;Filtra el tráfico&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="500" y="550" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="apigw" value="&lt;b&gt;Amazon API Gateway&lt;/b&gt;&lt;br&gt;&lt;i&gt;Expone API REST&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="700" y="550" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="s3" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br&gt;&lt;i&gt;Guarda mensaje crudo&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Helvetica;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;" vertex="1" parent="1"><mxGeometry x="950" y="290" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="l_ing" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Valida eventos&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontFamily=Helvetica;labelPosition=right;verticalLabelPosition=top;align=left;verticalAlign=bottom;spacingLeft=-20;spacingBottom=4;" vertex="1" parent="1"><mxGeometry x="950" y="550" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="ddb" value="&lt;b&gt;Amazon DynamoDB&lt;/b&gt;&lt;br&gt;&lt;i&gt;Registra idempotencia&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="950" y="810" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="l_tra" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Traduce el evento&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1220" y="550" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="l_ada" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Adapta y entrega&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontFamily=Helvetica;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;" vertex="1" parent="1"><mxGeometry x="1420" y="550" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="eb" value="&lt;b&gt;Amazon EventBridge&lt;/b&gt;&lt;br&gt;&lt;i&gt;Enruta reintentos&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1220" y="810" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="sqs" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Encola · FIFO por entidad&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fontFamily=Helvetica;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;" vertex="1" parent="1"><mxGeometry x="1420" y="810" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="l_con" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Consume y reintenta&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1620" y="810" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="dlq" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Retiene agotados · DLQ&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1420" y="1010" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="kms" value="&lt;b&gt;AWS KMS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Cifra los datos&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="500" y="1230" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="sec" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br&gt;&lt;i&gt;Guarda credenciales&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="870" y="1230" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="cw" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;&lt;i&gt;Registra y alarma&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1240" y="1230" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="sns" value="&lt;b&gt;Amazon SNS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Envía alertas&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1610" y="1230" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="ti" value="&lt;b&gt;Equipo de TI&lt;/b&gt;&lt;br&gt;&lt;i&gt;Recibe alertas&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ffffff;strokeColor=#232F3E;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.users;fontFamily=Helvetica;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;" vertex="1" parent="1"><mxGeometry x="1980" y="1230" width="64" height="64" as="geometry"/></mxCell>
-        <mxCell id="a1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="wms_box" target="waf"><mxGeometry x="-0.25" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="waf" target="apigw"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="l_ing"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="s3"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="ddb"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="l_tra"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_tra" target="l_ada"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="a8" value="HTTPS · envío" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ada" target="erp_api"><mxGeometry x="0.59" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="b1" value="entrega fallida" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ada" target="eb"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1452" y="700"/><mxPoint x="1252" y="700"/></Array></mxGeometry></mxCell>
-        <mxCell id="b2" value="reintento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="eb" target="sqs"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sqs" target="l_con"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="b4" value="HTTPS · repite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_con" target="erp_api"><mxGeometry x="-0.48" relative="1" as="geometry"><Array as="points"><mxPoint x="2010" y="842"/></Array></mxGeometry></mxCell>
-        <mxCell id="b5" value="agotado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=2 3;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sqs" target="dlq"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="w1" value="HTTPS · aviso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="erp_hook" target="apigw"><mxGeometry x="-0.883" relative="1" as="geometry"><Array as="points"><mxPoint x="732" y="165"/></Array></mxGeometry></mxCell>
-        <mxCell id="s1" value="cifrado · todo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1.5;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.23;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_in" target="kms"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="s2" value="secretos · Lambdas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1.5;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.1615;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_ing" target="sec"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="s3a" value="bitácoras y métricas · todo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1.5;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.1931;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_res" target="cw"><mxGeometry x="-0.56" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="r1" value="alarma" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=2 3;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cw" target="sns"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="r2" value="Correo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=2 3;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sns" target="ti"><mxGeometry x="0.02" relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="c1" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="464" y="530" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="c2" value="2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="914" y="530" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="c3" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1184" y="530" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="c4" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1184" y="790" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="c5" value="5" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1584" y="790" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="c6" value="6" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="664" y="530" width="28" height="28" as="geometry"/></mxCell>
-        <mxCell id="journey" value="&lt;b&gt;Recorrido&lt;/b&gt;&lt;br&gt;&lt;b&gt;1&lt;/b&gt;&amp;nbsp; El WMS envía el evento por HTTPS con token; AWS WAF lo filtra y API Gateway lo recibe.&lt;br&gt;&lt;b&gt;2&lt;/b&gt;&amp;nbsp; La Lambda de ingesta valida, guarda el mensaje crudo en Amazon S3 y registra la idempotencia en DynamoDB.&lt;br&gt;&lt;b&gt;3&lt;/b&gt;&amp;nbsp; Camino directo: la Lambda de traducción convierte el evento y la adaptadora lo entrega al API JSON del ERP.&lt;br&gt;&lt;b&gt;4&lt;/b&gt;&amp;nbsp; Si el ERP no responde, el evento va a EventBridge y de ahí a la cola SQS FIFO, en orden por entidad.&lt;br&gt;&lt;b&gt;5&lt;/b&gt;&amp;nbsp; La Lambda consumidora reintenta la entrega al ERP; los mensajes agotados caen en la cola de error (DLQ).&lt;br&gt;&lt;b&gt;6&lt;/b&gt;&amp;nbsp; El ERP avisa cambios por webhook al mismo API Gateway." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" vertex="1" parent="1"><mxGeometry x="40" y="1420" width="660" height="130" as="geometry"/></mxCell>
-        <mxCell id="legend" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1260" y="1420" width="880" height="40" as="geometry"/></mxCell>
-        <mxCell id="lg0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1274" y="1440" as="sourcePoint"/><mxPoint x="1334" y="1440" as="targetPoint"/></mxGeometry></mxCell>
-        <mxCell id="lt0" value="Llamada síncrona" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1344" y="1428" width="130" height="24" as="geometry"/></mxCell>
-        <mxCell id="lg1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1494" y="1440" as="sourcePoint"/><mxPoint x="1554" y="1440" as="targetPoint"/></mxGeometry></mxCell>
-        <mxCell id="lt1" value="Mensaje asíncrono" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1564" y="1428" width="130" height="24" as="geometry"/></mxCell>
-        <mxCell id="lg2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1.5;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1714" y="1440" as="sourcePoint"/><mxPoint x="1774" y="1440" as="targetPoint"/></mxGeometry></mxCell>
-        <mxCell id="lt2" value="Registro y control" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="1784" y="1428" width="130" height="24" as="geometry"/></mxCell>
-        <mxCell id="lg3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=2 3;fontFamily=Helvetica;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1934" y="1440" as="sourcePoint"/><mxPoint x="1994" y="1440" as="targetPoint"/></mxGeometry></mxCell>
-        <mxCell id="lt3" value="Ruta de error" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="2004" y="1428" width="130" height="24" as="geometry"/></mxCell>
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;Middleware WMS – ERP&lt;/b&gt; · arquitectura en AWS" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Lleva al ERP los eventos del sistema de almacén, los reintenta en orden si el ERP no responde y recibe los avisos de cambios del ERP." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#5A6B7B;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1200" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Zones -->
+        <mxCell id="z_wms" value="WMS · almacén on-premises" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="260" height="1080" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_aws" value="&lt;b&gt;AWS Cloud&lt;/b&gt; · región us-east-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;strokeWidth=1.5;fillColor=#F3FAF6;verticalAlign=top;align=left;spacingLeft=36;spacingTop=2;fontColor=#232F3E;dashed=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="1340" height="1080" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_erp" value="ERP · sistema de la empresa" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="100" width="260" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_users" value="Usuarios" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="960" width="260" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- Groups -->
+        <mxCell id="g_in" value="&lt;b&gt;Entrada&lt;/b&gt; · punto único" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="200" width="390" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_ing" value="&lt;b&gt;Ingesta&lt;/b&gt; · idempotente" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="870" y="200" width="200" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_dir" value="&lt;b&gt;Camino directo&lt;/b&gt; · entrega inmediata" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="200" width="590" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_data" value="&lt;b&gt;Datos&lt;/b&gt; · crudo e idempotencia" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=center;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="480" width="630" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_fb" value="&lt;b&gt;Contingencia&lt;/b&gt; · reintento ordenado" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=right;spacingRight=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="480" width="590" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_sec" value="&lt;b&gt;Seguridad y operación&lt;/b&gt; · transversal" style="rounded=1;arcSize=3;absoluteArcSize=1;dashed=1;dashPattern=5 4;strokeColor=#879196;fillColor=none;verticalAlign=top;align=right;spacingRight=12;spacingTop=6;fontColor=#4A5A68;fontSize=13;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="960" width="1260" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- External systems -->
+        <mxCell id="wms_name" value="WMS" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="wms_ev" value="&lt;b&gt;Eventos&lt;/b&gt;&lt;br&gt;interfaz de salida" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="80" y="300" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="erp_hook" value="&lt;b&gt;Webhook&lt;/b&gt;&lt;br&gt;aviso de cambios" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="140" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="erp_name" value="ERP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="230" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="erp_api" value="&lt;b&gt;API JSON&lt;/b&gt;&lt;br&gt;acceso con llave de API" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="300" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Icons: main row -->
+        <mxCell id="waf" value="&lt;b&gt;AWS WAF&lt;/b&gt;&lt;br&gt;&lt;i&gt;Filtra solicitudes&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="500" y="290" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="apigw" value="&lt;b&gt;Amazon API Gateway&lt;/b&gt;&lt;br&gt;&lt;i&gt;Expone API · REST&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="700" y="290" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_ing" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Ingiere y valida&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="940" y="290" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_tra" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Traduce eventos&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="290" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_ada" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Entrega al ERP&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="290" width="64" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Icons: data -->
+        <mxCell id="s3" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br&gt;&lt;i&gt;Guarda mensaje crudo&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="500" y="650" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddb" value="&lt;b&gt;Amazon DynamoDB&lt;/b&gt;&lt;br&gt;&lt;i&gt;Registra idempotencia&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="940" y="650" width="64" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Icons: fallback -->
+        <mxCell id="eb" value="&lt;b&gt;Amazon EventBridge&lt;/b&gt;&lt;br&gt;&lt;i&gt;Recibe no entregados&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="570" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="sqs" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Ordena por entidad · FIFO&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;verticalLabelPosition=top;verticalAlign=bottom;align=center;spacingBottom=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="570" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_con" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;i&gt;Reintenta la entrega&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="570" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="dlq" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Retiene agotados · DLQ&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="770" width="64" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Icons: cross-cutting -->
+        <mxCell id="kms" value="&lt;b&gt;AWS KMS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Cifra los datos&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1010" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="sm" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br&gt;&lt;i&gt;Guarda credenciales&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="880" y="1010" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="cw" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;&lt;i&gt;Vigila y alarma&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="1010" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="sns" value="&lt;b&gt;Amazon SNS&lt;/b&gt;&lt;br&gt;&lt;i&gt;Avisa por correo&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="1010" width="64" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="it" value="&lt;b&gt;Equipo de TI&lt;/b&gt;&lt;br&gt;&lt;i&gt;Recibe alertas&lt;/i&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;strokeColor=#232F3E;fillColor=#ffffff;dashed=0;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.users;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1940" y="1010" width="64" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows: main path -->
+        <mxCell id="e_wms" value="HTTPS · token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.44;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="wms_ev" target="waf">
+          <mxGeometry x="-0.25" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_waf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="waf" target="apigw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="l_ing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ing_tra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="l_tra">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_tra_ada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_tra" target="l_ada">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ada_erp" value="HTTPS · envío" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.44;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ada" target="erp_api">
+          <mxGeometry x="0.48" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_hook" value="HTTPS · aviso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="erp_hook" target="apigw">
+          <mxGeometry x="-0.859" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="732" y="165"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Arrows: data -->
+        <mxCell id="e_s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="956" y="450"/>
+              <mxPoint x="532" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ing" target="ddb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows: fallback path -->
+        <mxCell id="e_ada_eb" value="no entregado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;dashed=1;dashPattern=8 4;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_ada" target="eb">
+          <mxGeometry x="-0.047" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1502" y="450"/>
+              <mxPoint x="1202" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_eb_sqs" value="pendiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;dashed=1;dashPattern=8 4;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="eb" target="sqs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sqs_con" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;dashed=1;dashPattern=8 4;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sqs" target="l_con">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_con_erp" value="HTTPS · repite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="l_con" target="erp_api">
+          <mxGeometry x="-0.47" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1970" y="602"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dlq" value="agotado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;dashPattern=2 3;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sqs" target="dlq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows: support and alerts -->
+        <mxCell id="e_kms" value="cifrado · todo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.24127;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_data" target="kms">
+          <mxGeometry x="0.45" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sm" value="credenciales · funciones" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.05424;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_fb" target="sm">
+          <mxGeometry x="-0.147" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1142" y="930"/>
+              <mxPoint x="912" y="930"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cw" value="bitácoras y métricas · todo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1;fontSize=12;fontColor=#545B64;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=0.20678;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_fb" target="cw">
+          <mxGeometry x="0.45" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_alarm" value="alarma" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;dashPattern=2 3;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cw" target="sns">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_mail" value="correo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;dashPattern=2 3;fontSize=12;fontColor=#DD344C;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sns" target="it">
+          <mxGeometry x="0.157" relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Journey numbers -->
+        <mxCell id="n1" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="340" y="280" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="880" y="280" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="280" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="430" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="5" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="540" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="6" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#232F3E;strokeColor=#FFFFFF;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="750" y="240" width="28" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- Journey box -->
+        <mxCell id="journey" value="&lt;b&gt;Recorrido&lt;/b&gt;&lt;br&gt;&lt;b&gt;1&lt;/b&gt;&amp;nbsp; El WMS envía el evento; pasa por AWS WAF y Amazon API Gateway.&lt;br&gt;&lt;b&gt;2&lt;/b&gt;&amp;nbsp; La ingesta valida, guarda el crudo y registra la idempotencia.&lt;br&gt;&lt;b&gt;3&lt;/b&gt;&amp;nbsp; El evento se traduce y se entrega al API JSON del ERP.&lt;br&gt;&lt;b&gt;4&lt;/b&gt;&amp;nbsp; Si el ERP no responde, Amazon EventBridge lo pasa a la cola FIFO.&lt;br&gt;&lt;b&gt;5&lt;/b&gt;&amp;nbsp; Otra AWS Lambda reintenta; los mensajes agotados van a la DLQ.&lt;br&gt;&lt;b&gt;6&lt;/b&gt;&amp;nbsp; El ERP avisa sus cambios por webhook al mismo Amazon API Gateway." style="rounded=1;arcSize=8;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1200" width="420" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="" style="rounded=1;arcSize=8;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="1200" width="880" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="1220" as="sourcePoint"/>
+            <mxPoint x="1300" y="1220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lt1" value="Llamada síncrona" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1210" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;dashed=1;dashPattern=8 4;fontSize=12;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1460" y="1220" as="sourcePoint"/>
+            <mxPoint x="1520" y="1220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lt2" value="Mensaje asíncrono" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="1210" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#545B64;strokeWidth=1;fontSize=12;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1680" y="1220" as="sourcePoint"/>
+            <mxPoint x="1740" y="1220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lt3" value="Registro y control" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="1210" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;dashPattern=2 3;fontSize=12;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1900" y="1220" as="sourcePoint"/>
+            <mxPoint x="1960" y="1220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lt4" value="Ruta de error" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1970" y="1210" width="110" height="20" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

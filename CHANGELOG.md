@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1 — 2026-12-01
+
+Rules that hold for any architecture, tested on a data platform on Google Cloud as well as on the examples.
+
+- Each group is as wide and tall as its content, on a shared column grid; groups are no longer stretched to fill a row.
+- A component's own resources move to the row below when they would otherwise add a row that every other group leaves empty.
+- A deployment service of the platform's own cloud goes in the cross-cutting group; an external CI/CD tool stays in the actors zone.
+- Reading from or writing to storage is drawn as a synchronous call; only a message or file that triggers work is asynchronous.
+- Sign-in is required in the review only when the architecture has it.
+- Group names can follow the architecture when the base names do not fit. The examples show the style, never the content to copy.
+- Three of the example diagrams were redrawn.
+
 ## 1.1.0 — 2026-11-30
 
 Technical diagrams explain more, and layouts are balanced again.

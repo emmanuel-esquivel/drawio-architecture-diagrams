@@ -1,80 +1,66 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Architecture" id="arch">
-    <mxGraphModel dx="1410" dy="390" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1410" pageHeight="390" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1380" dy="370" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="370" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="&lt;b&gt;ERP to CRM integration&lt;/b&gt; · executive overview" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="20" width="700" height="40" as="geometry"/>
+
+        <mxCell id="title" value="&lt;b&gt;ERP to CRM integration&lt;/b&gt; · nightly data flow" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="40" as="geometry"/>
         </mxCell>
-        <mxCell id="subtitle" value="Every night, customer and invoice data flows from the on-premises ERP to the CRM through Microsoft Azure." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#5A6B7B;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="60" width="800" height="40" as="geometry"/>
+        <mxCell id="subtitle" value="Customer and invoice data moves every night from the on-premises ERP to the CRM through Azure." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#5A6B7B;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="900" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="zErp" value="ERP · on-premises system" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="100" width="260" height="190" as="geometry"/>
+
+        <mxCell id="z_erp" value="ERP · on-premises" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="260" height="230" as="geometry"/>
         </mxCell>
-        <mxCell id="zAz" value="&lt;b&gt;Microsoft Azure&lt;/b&gt;" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F3FAF6;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=52;spacingTop=10;fontSize=14;fontStyle=0;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="400" y="100" width="610" height="190" as="geometry"/>
+        <mxCell id="z_azure" value="&lt;b&gt;Microsoft Azure&lt;/b&gt;" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#F3FAF6;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=52;spacingTop=10;fontSize=14;fontStyle=0;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="580" height="230" as="geometry"/>
         </mxCell>
-        <mxCell id="zCrm" value="CRM · target system" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1110" y="100" width="260" height="190" as="geometry"/>
+        <mxCell id="z_crm" value="CRM · target system" style="rounded=1;arcSize=2;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#FBF7F2;strokeColor=#232F3E;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="100" width="260" height="230" as="geometry"/>
         </mxCell>
-        <mxCell id="azLogo" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/other/Azure_A.svg;fontFamily=Helvetica;" vertex="1" parent="1">
+
+        <mxCell id="azure_logo" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/other/Azure_A.svg;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="410" y="110" width="28" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="erpName" value="ERP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="80" y="130" width="180" height="30" as="geometry"/>
+
+        <mxCell id="erp_name" value="ERP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="180" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="erpBox" value="&lt;b&gt;File export&lt;/b&gt;&lt;br&gt;customers and invoices" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="80" y="180" width="180" height="50" as="geometry"/>
+        <mxCell id="erp_files" value="&lt;b&gt;File export&lt;/b&gt;&lt;br&gt;customers and invoices" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="180" height="50" as="geometry"/>
         </mxCell>
-        <mxCell id="crmName" value="CRM" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1150" y="130" width="180" height="30" as="geometry"/>
-        </mxCell>
-        <mxCell id="crmBox" value="&lt;b&gt;REST API&lt;/b&gt;&lt;br&gt;customers and invoices" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1150" y="180" width="180" height="50" as="geometry"/>
-        </mxCell>
+
         <mxCell id="blob" value="&lt;b&gt;Azure Blob Storage&lt;/b&gt;&lt;br&gt;&lt;i&gt;Receives nightly files&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/general/Blob_Block.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="470" y="160" width="64" height="64" as="geometry"/>
+          <mxGeometry x="460" y="180" width="64" height="64" as="geometry"/>
         </mxCell>
         <mxCell id="adf" value="&lt;b&gt;Azure Data Factory&lt;/b&gt;&lt;br&gt;&lt;i&gt;Transforms the data&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/databases/Data_Factory.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="670" y="160" width="64" height="64" as="geometry"/>
+          <mxGeometry x="660" y="180" width="64" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="func" value="&lt;b&gt;Azure Functions&lt;/b&gt;&lt;br&gt;&lt;i&gt;Pushes to the CRM&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/compute/Function_Apps.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="870" y="160" width="64" height="64" as="geometry"/>
+        <mxCell id="func" value="&lt;b&gt;Azure Functions&lt;/b&gt;&lt;br&gt;&lt;i&gt;Pushes to CRM&lt;/i&gt;" style="image;aspect=fixed;html=1;image=img/lib/azure2/compute/Function_Apps.svg;fontColor=#232F3E;fontSize=13;labelBackgroundColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=-2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="860" y="180" width="64" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="e1" value="SFTP · nightly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;exitX=1;exitY=0.24;entryX=0;entryY=0.5;" edge="1" parent="1" source="erpBox" target="blob">
-          <mxGeometry x="-0.143" relative="1" as="geometry"/>
+
+        <mxCell id="crm_name" value="CRM" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="140" width="180" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="blob" target="adf">
+        <mxCell id="crm_api" value="&lt;b&gt;REST API&lt;/b&gt;&lt;br&gt;customers and invoices" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="190" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="SFTP · nightly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.44;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="erp_files" target="blob">
+          <mxGeometry x="-0.1" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="blob" target="adf">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="adf" target="func">
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="adf" target="func">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e4" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;entryX=0;entryY=0.24;" edge="1" parent="1" source="func" target="crmBox">
-          <mxGeometry x="0.167" relative="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="legend" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAB7B8;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="930" y="310" width="440" height="40" as="geometry"/>
-        </mxCell>
-        <mxCell id="lg1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="940" y="330" as="sourcePoint"/>
-            <mxPoint x="1000" y="330" as="targetPoint"/>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lt1" value="Synchronous call" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1010" y="320" width="140" height="20" as="geometry"/>
-        </mxCell>
-        <mxCell id="lg2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#E07B00;strokeWidth=2;fontSize=12;fontColor=#E07B00;labelBackgroundColor=#FFFFFF;jumpStyle=none;dashed=1;dashPattern=8 4;fontFamily=Helvetica;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1160" y="330" as="sourcePoint"/>
-            <mxPoint x="1220" y="330" as="targetPoint"/>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lt2" value="Asynchronous message" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#232F3E;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1230" y="320" width="130" height="20" as="geometry"/>
+        <mxCell id="e4" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#147EBA;strokeWidth=2;fontSize=12;fontColor=#147EBA;labelBackgroundColor=#FFFFFF;jumpStyle=none;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.44;entryDx=0;entryDy=0;" edge="1" parent="1" source="func" target="crm_api">
+          <mxGeometry x="0.08" relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
